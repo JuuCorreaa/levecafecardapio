@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leve Café — Cardápio Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #1A0F07;
+      --bg-wood: #26160B;
+      --surface-card: #FFFDF9;
+      --surface-soft: #F7F1E8;
+      --orange: #F26500;
+      --orange-bright: #FF7A1A;
+      --orange-soft: rgba(242, 101, 0, 0.14);
+      --green: #688B28;
+      --green-light: #8BB33B;
+      --green-soft: rgba(104, 139, 40, 0.14);
+      --cream: #FFF7E4;
+      --text-dark: #22140A;
+      --text-muted: #6E5A4B;
+      --text-light: #FBF6EE;
+      --border-light: rgba(34, 20, 10, 0.10);
+      --border-dark: rgba(255, 247, 228, 0.14);
+      --shadow-card: 0 10px 26px rgba(17, 9, 4, 0.14);
+      --shadow-hover: 0 16px 34px rgba(17, 9, 4, 0.24);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.5;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(242, 101, 0, 0.18), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(104, 139, 40, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 65%, rgba(180, 105, 35, 0.10), transparent 52%),
+        linear-gradient(180deg, #160C05 0%, #241409 42%, #190E07 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HEADER & HERO BANNER */
+    .hero {
+      position: relative;
+      padding: 28px 0 46px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .bokeh-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(18px);
+      animation: floatBokeh 7s ease-in-out infinite alternate;
+    }
+
+    .bokeh.b1 {
+      width: 170px;
+      height: 170px;
+      background: rgba(242, 101, 0, 0.18);
+      top: -30px;
+      left: 6%;
+    }
+
+    .bokeh.b2 {
+      width: 210px;
+      height: 210px;
+      background: rgba(255, 193, 72, 0.12);
+      top: 24px;
+      right: 10%;
+      animation-delay: -2.5s;
+    }
+
+    .bokeh.b3 {
+      width: 140px;
+      height: 140px;
+      background: rgba(104, 139, 40, 0.18);
+      bottom: 10px;
+      left: 38%;
+      animation-delay: -4s;
+    }
+
+    @keyframes floatBokeh {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-14px) scale(1.08); }
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 18px;
+      background: rgba(255, 253, 249, 0.96);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .brand-logo-link:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(242, 101, 0, 0.28);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 247, 228, 0.08);
+      border: 1px solid rgba(255, 247, 228, 0.18);
+      color: var(--cream);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-badge .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green-light);
+      box-shadow: 0 0 10px var(--green-light);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-script {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      color: #FFFFFF;
+      line-height: 1.15;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      margin-bottom: 4px;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      margin-bottom: 14px;
+    }
+
+    .hero-headline span.highlight-green {
+      color: #9BC444;
+    }
+
+    .hero-headline span.highlight-orange {
+      color: var(--orange-bright);
+    }
+
+    .hero-desc {
+      color: rgba(251, 246, 238, 0.84);
+      font-size: 0.98rem;
+      max-width: 540px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(242, 101, 0, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(242, 101, 0, 0.48);
+    }
+
+    .btn-review {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 247, 228, 0.09);
+      border: 1px solid rgba(255, 247, 228, 0.24);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: background 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn-review:hover {
+      background: rgba(255, 247, 228, 0.16);
+      border-color: #FFD166;
+      transform: translateY(-2px);
+    }
+
+    /* ANIMATED SHOWCASE SCENES (INSPIRED BY USER PHOTOS) */
+    .hero-visuals {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .scene-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(58, 32, 14, 0.92), rgba(29, 15, 7, 0.96));
+      border: 1px solid rgba(255, 247, 228, 0.14);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      cursor: pointer;
+    }
+
+    .scene-card.wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .scene-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(242, 101, 0, 0.55);
+      box-shadow: 0 20px 38px rgba(242, 101, 0, 0.18);
+    }
+
+    .scene-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(242, 101, 0, 0.2);
+      color: #FFB37A;
+      margin-bottom: 6px;
+    }
+
+    .scene-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .scene-sub {
+      font-size: 0.78rem;
+      color: rgba(251, 246, 238, 0.74);
+    }
+
+    /* Steam & Freshness Animations */
+    .steam-wisp {
+      stroke-dasharray: 28;
+      stroke-dashoffset: 28;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .scene-card:hover .steam-wisp,
+    .scene-card.active-anim .steam-wisp {
+      opacity: 0.85;
+      animation: steamRise 2.1s ease-out infinite;
+    }
+
+    .scene-card:hover .steam-wisp.s2,
+    .scene-card.active-anim .steam-wisp.s2 {
+      animation-delay: 0.55s;
+    }
+
+    .scene-card:hover .steam-wisp.s3,
+    .scene-card.active-anim .steam-wisp.s3 {
+      animation-delay: 1.1s;
+    }
+
+    @keyframes steamRise {
+      0% {
+        stroke-dashoffset: 28;
+        transform: translateY(4px);
+        opacity: 0;
+      }
+      35% {
+        opacity: 0.85;
+      }
+      100% {
+        stroke-dashoffset: -28;
+        transform: translateY(-9px);
+        opacity: 0;
+      }
+    }
+
+    .fresh-sparkle {
+      transform-origin: center;
+      transition: transform 0.3s ease;
+    }
+
+    .scene-card:hover .fresh-sparkle,
+    .scene-card.active-anim .fresh-sparkle {
+      animation: sparklePop 1.4s ease-in-out infinite;
+    }
+
+    @keyframes sparklePop {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+      50% { transform: scale(1.22) rotate(12deg); opacity: 1; }
+    }
+
+    /* CONTROLS BAR (SEARCH + CATEGORIES) */
+    .controls-section {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(24, 13, 6, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 14px 0;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(251, 246, 238, 0.6);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 42px 12px 44px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 247, 228, 0.18);
+      background: rgba(255, 247, 228, 0.07);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: rgba(251, 246, 238, 0.52);
+    }
+
+    .search-input:focus {
+      border-color: var(--orange-bright);
+      background: rgba(255, 247, 228, 0.11);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+    }
+
+    .clear-search.visible {
+      display: inline-flex;
+    }
+
+    .items-counter {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cream);
+      background: rgba(242, 101, 0, 0.18);
+      border: 1px solid rgba(242, 101, 0, 0.35);
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      flex: 0 0 auto;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 247, 228, 0.16);
+      background: rgba(255, 247, 228, 0.05);
+      color: rgba(251, 246, 238, 0.85);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: rgba(242, 101, 0, 0.55);
+      color: #FFFFFF;
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(242, 101, 0, 0.32);
+    }
+
+    /* MENU CONTENT */
+    .menu-main {
+      padding: 36px 0 48px;
+    }
+
+    .category-block {
+      margin-bottom: 40px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 247, 228, 0.12);
+    }
+
+    .category-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-title .accent-bar {
+      width: 6px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, var(--orange-bright), var(--green-light));
+    }
+
+    .category-count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(251, 246, 238, 0.62);
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* CLEAN TYPOGRAPHIC CARD (NO RIGHT SIDE IMAGE/BLOCK) */
+    .menu-card {
+      background: var(--surface-card);
+      color: var(--text-dark);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(242, 101, 0, 0.10);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(242, 101, 0, 0.36);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .item-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .item-badge {
+      flex: 0 0 auto;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--orange-soft);
+      color: #C95100;
+    }
+
+    .item-badge.green {
+      background: var(--green-soft);
+      color: #4D6919;
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(34, 20, 10, 0.12);
+    }
+
+    .item-price {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--orange);
+    }
+
+    .counter-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #4D6919;
+      background: var(--green-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 54px 24px;
+      background: rgba(255, 247, 228, 0.05);
+      border: 1px dashed rgba(255, 247, 228, 0.22);
+      border-radius: var(--radius-lg);
+      color: var(--cream);
+    }
+
+    .empty-state h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 0.88rem;
+      color: rgba(251, 246, 238, 0.72);
+      margin-bottom: 16px;
+    }
+
+    .btn-reset {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--orange);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    /* GOOGLE REVIEW SECTION */
+    .review-section {
+      padding: 10px 0 44px;
+    }
+
+    .review-card {
+      background: linear-gradient(135deg, #2D190C 0%, #3B2110 55%, #241409 100%);
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      border-radius: 24px;
+      padding: 28px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.35);
+      flex-wrap: wrap;
+    }
+
+    .stars-row {
+      display: inline-flex;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .star-icon {
+      width: 22px;
+      height: 22px;
+      color: #FFC93C;
+      filter: drop-shadow(0 2px 6px rgba(255, 201, 60, 0.35));
+      transition: transform 0.2s ease;
+    }
+
+    .review-card:hover .star-icon {
+      animation: starBounce 0.6s ease forwards;
+    }
+
+    .review-card:hover .star-icon:nth-child(2) { animation-delay: 0.06s; }
+    .review-card:hover .star-icon:nth-child(3) { animation-delay: 0.12s; }
+    .review-card:hover .star-icon:nth-child(4) { animation-delay: 0.18s; }
+    .review-card:hover .star-icon:nth-child(5) { animation-delay: 0.24s; }
+
+    @keyframes starBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.15); }
+    }
+
+    .review-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .review-text {
+      font-size: 0.88rem;
+      color: rgba(251, 246, 238, 0.78);
+      max-width: 560px;
+    }
+
+    .btn-google {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: var(--radius-pill);
+      background: #FFFDF9;
+      color: #22140A;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .btn-google:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 201, 60, 0.25);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: #120A05;
+      border-top: 1px solid var(--border-dark);
+      padding: 36px 0 28px;
+      text-align: center;
+    }
+
+    .footer-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFDF9;
+      padding: 12px 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .footer-note {
+      font-size: 0.84rem;
+      color: rgba(251, 246, 238, 0.68);
+      margin-bottom: 18px;
+    }
+
+    .footer-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: rgba(251, 246, 238, 0.86);
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 247, 228, 0.08);
+    }
+
+    .footer-credit .heart {
+      color: var(--orange-bright);
+      display: inline-block;
+      animation: pulseHeart 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .footer-credit a {
+      color: #FFFFFF;
+      font-weight: 800;
+      text-decoration: none;
+      border-bottom: 1px solid var(--orange-bright);
+      padding-bottom: 1px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-credit a:hover {
+      color: #FF9A4D;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .items-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-visuals {
+        grid-template-columns: 1fr;
+      }
+
+      .scene-card.wide {
+        grid-template-columns: 1fr;
+      }
+
+      .search-row {
+        flex-wrap: wrap;
+      }
+
+      .items-counter {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FULL OFFICIAL LOGO TEMPLATE (REUSED IN HEADER & FOOTER) -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+    <defs>
+      <g id="leve-cafe-logo-mark">
+        <!-- Organic person/leaf symbol in olive green -->
+        <circle cx="150" cy="36" r="17" fill="#688B28" />
+        <path d="M106 106 C108 72, 144 62, 174 52 C188 47, 198 37, 204 28 C205 49, 191 71, 165 81 C142 90, 122 95, 106 106 Z" fill="#688B28" />
+        <path d="M132 110 C138 88, 164 78, 185 68 C196 63, 203 55, 207 48 C206 69, 192 88, 168 98 C154 104, 142 107, 132 110 Z" fill="#688B28" />
+
+        <!-- Rounded lowercase "leve" in vibrant orange -->
+        <path d="M52 102 C52 96, 56 93, 62 93 C67 93, 71 96, 71 102 L71 164 C71 168, 73 170, 77 170 C80 170, 82 168, 84 166 C86 164, 89 164, 91 167 C93 170, 92 174, 88 178 C83 182, 77 184, 70 184 C58 184, 52 177, 52 165 Z" fill="#F26500" />
+        <path d="M126 116 C145 116, 157 129, 157 148 C157 152, 154 155, 149 155 L108 155 C110 166, 118 171, 129 171 C137 171, 144 168, 148 164 C151 161, 155 162, 156 165 C158 169, 156 173, 151 177 C145 182, 137 184, 128 184 C104 184, 89 169, 89 150 C89 130, 104 116, 126 116 Z M108 143 L138 143 C137 134, 132 129, 125 129 C117 129, 111 134, 108 143 Z" fill="#F26500" />
+        <path d="M164 127 C162 121, 165 117, 171 117 C176 117, 179 120, 181 126 L194 162 L207 126 C209 120, 212 117, 217 117 C223 117, 226 121, 224 127 L203 179 C201 183, 198 184, 194 184 C190 184, 187 183, 185 179 Z" fill="#F26500" />
+        <path d="M261 116 C280 116, 292 129, 292 148 C292 152, 289 155, 284 155 L243 155 C245 166, 253 171, 264 171 C272 171, 279 168, 283 164 C286 161, 290 162, 291 165 C293 169, 291 173, 286 177 C280 182, 272 184, 263 184 C239 184, 224 169, 224 150 C224 130, 239 116, 261 116 Z M243 143 L273 143 C272 134, 267 129, 260 129 C252 129, 246 134, 243 143 Z" fill="#F26500" />
+
+        <!-- Subtitle "— CAFÉ —" in olive green -->
+        <line x1="66" y1="204" x2="102" y2="204" stroke="#688B28" stroke-width="3.2" stroke-linecap="round" />
+        <text x="150" y="211" text-anchor="middle" fill="#688B28" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" letter-spacing="7">CAFÉ</text>
+        <line x1="198" y1="204" x2="234" y2="204" stroke="#688B28" stroke-width="3.2" stroke-linecap="round" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- HERO HEADER -->
+  <header class="hero" id="topo">
+    <div class="bokeh-layer">
+      <div class="bokeh b1"></div>
+      <div class="bokeh b2"></div>
+      <div class="bokeh b3"></div>
+    </div>
+
+    <div class="container">
+      <div class="topbar">
+        <a href="#topo" class="brand-logo-link" aria-label="Leve Café">
+          <svg viewBox="0 0 340 228" width="146" height="98" role="img" aria-label="Logo Leve Café">
+            <use href="#leve-cafe-logo-mark"></use>
+          </svg>
+        </a>
+
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Cardápio Digital • Peça direto no balcão
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <p class="hero-script">Seu momento do dia,</p>
+          <h1 class="hero-headline">
+            DO <span class="highlight-green">CAFÉ FRESQUINHO</span> AO <span class="highlight-orange">AÇAÍ GELADO</span>!
+          </h1>
+          <p class="hero-desc">
+            Explore todas as opções do nosso cardápio — cafés especiais, pães de queijo quentinhos, açaís cremosos, salgados, porções e bebidas geladas — e faça seu pedido diretamente no balcão.
+          </p>
+          <div class="hero-actions">
+            <a href="#cardapio" class="btn-primary">Ver Cardápio Completo ↓</a>
+            <a href="https://share.google/oPCsX9yDm6sD6Xm6J" target="_blank" rel="noopener noreferrer" class="btn-review">
+              ★ Avaliar no Google
+            </a>
+          </div>
+        </div>
+
+        <!-- ANIMATED SCENES INSPIRED BY USER PHOTOS -->
+        <div class="hero-visuals">
+          <div class="scene-card" data-scene="cafe" title="Passe o mouse ou clique para animar">
+            <svg viewBox="0 0 220 130" width="100%" height="110" aria-label="Café quentinho com vapor">
+              <!-- Rising steam lines -->
+              <path class="steam-wisp s1" d="M74 44 C68 34, 80 24, 73 12" fill="none" stroke="#FFF7E4" stroke-width="2.6" stroke-linecap="round" />
+              <path class="steam-wisp s2" d="M88 42 C82 31, 95 21, 88 9" fill="none" stroke="#FFB37A" stroke-width="2.6" stroke-linecap="round" />
+              <path class="steam-wisp s3" d="M102 44 C96 34, 108 24, 101 13" fill="none" stroke="#FFF7E4" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Wood table & saucer -->
+              <ellipse cx="110" cy="112" rx="88" ry="12" fill="#4A2912" />
+              <ellipse cx="88" cy="102" rx="44" ry="8" fill="#E8E1D5" />
+              <!-- White cup -->
+              <path d="M56 54 H120 V84 C120 97, 107 104, 88 104 C69 104, 56 97, 56 84 Z" fill="#FFFDF9" />
+              <path d="M120 62 C133 62, 136 81, 120 84" fill="none" stroke="#FFFDF9" stroke-width="6" stroke-linecap="round" />
+              <ellipse cx="88" cy="54" rx="32" ry="6.5" fill="#2A1408" />
+              <!-- Coffee beans -->
+              <ellipse cx="152" cy="96" rx="8" ry="5" transform="rotate(-20 152 96)" fill="#3A1C0B" />
+              <ellipse cx="168" cy="100" rx="8" ry="5" transform="rotate(15 168 100)" fill="#4D2610" />
+              <ellipse cx="160" cy="88" rx="7.5" ry="4.8" transform="rotate(35 160 88)" fill="#2F1608" />
+            </svg>
+            <div class="scene-tag">Quentinho</div>
+            <div class="scene-title">Cafés & Quitandas</div>
+            <div class="scene-sub">Passe o cursor para ver o vapor subir</div>
+          </div>
+
+          <div class="scene-card" data-scene="sucos" title="Passe o mouse ou clique para animar">
+            <svg viewBox="0 0 220 130" width="100%" height="110" aria-label="Bebidas geladas e refrescantes">
+              <ellipse cx="110" cy="114" rx="92" ry="11" fill="#4A2912" />
+              <!-- Cup 1: Orange juice -->
+              <path d="M36 44 L44 106 H82 L90 44 Z" fill="rgba(255,159,28,0.86)" stroke="#FFF7E4" stroke-width="1.5" />
+              <ellipse cx="63" cy="44" rx="27" ry="5" fill="#FFC247" />
+              <!-- Cup 2: Berry / Acai -->
+              <path d="M92 32 L100 106 H134 L142 32 Z" fill="rgba(138,31,64,0.9)" stroke="#FFF7E4" stroke-width="1.5" />
+              <ellipse cx="117" cy="32" rx="25" ry="5" fill="#B8335C" />
+              <!-- Cup 3: Strawberry cream -->
+              <path d="M142 50 L149 106 H181 L188 50 Z" fill="rgba(247,140,162,0.92)" stroke="#FFF7E4" stroke-width="1.5" />
+              <ellipse cx="165" cy="50" rx="23" ry="4.5" fill="#FFB3C1" />
+              <!-- Freshness sparkles -->
+              <circle class="fresh-sparkle" cx="50" cy="24" r="3.5" fill="#9BC444" />
+              <circle class="fresh-sparkle" cx="176" cy="28" r="4" fill="#FFD166" />
+            </svg>
+            <div class="scene-tag">Refrescante</div>
+            <div class="scene-title">Açaís, Sucos & Vitaminas</div>
+            <div class="scene-sub">Cremosos, gelados e cheios de sabor</div>
+          </div>
+
+          <div class="scene-card wide" data-scene="queijo" title="Passe o mouse ou clique para animar">
+            <svg viewBox="0 0 240 96" width="100%" height="88" aria-label="Pão de queijo mineiro quentinho">
+              <ellipse cx="120" cy="82" rx="108" ry="10" fill="#4A2912" />
+              <!-- Basket -->
+              <path d="M118 32 H198 L188 74 H128 Z" fill="#C48A47" />
+              <circle cx="144" cy="30" r="14" fill="#F4C25B" />
+              <circle cx="168" cy="28" r="15" fill="#EBB344" />
+              <circle cx="156" cy="42" r="14" fill="#F7CA6B" />
+              <!-- Split pao de queijo with melted cheese -->
+              <ellipse cx="66" cy="64" rx="24" ry="16" fill="#F5C35C" />
+              <ellipse cx="96" cy="66" rx="22" ry="15" fill="#EAB344" />
+              <path class="fresh-sparkle" d="M74 62 Q82 70 90 62" fill="none" stroke="#FFF3B0" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+            <div>
+              <div class="scene-tag">Tradição Mineira</div>
+              <div class="scene-title">Pães de Queijo, Combos, Salgados & Porções</div>
+              <div class="scene-sub">Casquinha dourada por fora, macios por dentro e combos perfeitos para acompanhar seu café.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY SEARCH & CATEGORY TABS -->
+  <section class="controls-section" id="cardapio">
+    <div class="container">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Buscar no cardápio (ex: açaí, pão de queijo, café, batata, chopp...)"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearch" class="clear-search" aria-label="Limpar busca">✕</button>
+        </div>
+        <div class="items-counter" id="itemsCounter">Carregando itens...</div>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Categorias do cardápio"></div>
+    </div>
+  </section>
+
+  <!-- MENU ITEMS -->
+  <main class="menu-main">
+    <div class="container">
+      <div id="menuContainer"></div>
+    </div>
+  </main>
+
+  <!-- GOOGLE REVIEW SECTION -->
+  <section class="review-section">
+    <div class="container">
+      <div class="review-card">
+        <div>
+          <div class="stars-row" aria-label="5 estrelas">
+            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          </div>
+          <h2 class="review-title">Gostou da sua experiência no Leve Café?</h2>
+          <p class="review-text">
+            Sua avaliação ajuda outras pessoas a descobrirem o Leve Café. Deixe seu comentário e suas estrelinhas no Google!
+          </p>
+        </div>
+
+        <a
+          href="https://share.google/oPCsX9yDm6sD6Xm6J"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-google"
+        >
+          <span>Avaliar no Google</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER WITH FULL OFFICIAL LOGO + CORRE COMUNICA CREDIT -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-logo-wrap">
+        <svg viewBox="0 0 340 228" width="154" height="103" role="img" aria-label="Logo completa Leve Café">
+          <use href="#leve-cafe-logo-mark"></use>
+        </svg>
+      </div>
+
+      <p class="footer-note">
+        Cardápio ilustrativo para consulta • Faça seu pedido diretamente no balcão.
+      </p>
+
+      <div class="footer-credit">
+        <span>Feito com</span>
+        <span class="heart" aria-label="coração">❤️</span>
+        <span>por</span>
+        <a href="https://correcomunica.com.br/" target="_blank" rel="noopener noreferrer">Corre Comunica</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const MENU_CATEGORIES = [
+      {
+        id: 'acai',
+        label: 'Açaí & Cremes',
+        emoji: '🍨',
+        items: [
+          { name: 'Açaí Chocolatudo - 300 ml', price: 18.50, badge: '300 ml', desc: 'Uma combinação cheia de cor e sabor! Nosso creme de açaí super cremoso e geladinho, coberto com leite em pó, granulado e confeitos.' },
+          { name: 'Açaí Chocolatudo - 500 ml', price: 23.50, badge: '500 ml', desc: 'Uma combinação cheia de cor e sabor! Nosso creme de açaí super cremoso e geladinho, coberto com leite em pó, granulado e confeitos.' },
+          { name: 'Açaí Chocolatudo - 750 ml', price: 30.50, badge: '750 ml', desc: 'Uma combinação cheia de cor e sabor! Nosso creme de açaí super cremoso e geladinho, coberto com leite em pó, granulado e confeitos.' },
+          { name: 'Açaí com frutas - 300 ml', price: 20.25, badge: '300 ml', green: true, desc: 'A combinação perfeita de frescor e sabor! Nosso creme de açaí super cremoso e geladinho, acompanhado de frutas frescas.' },
+          { name: 'Açaí com frutas - 500 ml', price: 25.25, badge: '500 ml', green: true, desc: 'A combinação perfeita de frescor e sabor! Nosso creme de açaí super cremoso e geladinho, acompanhado de frutas frescas.' },
+          { name: 'Açaí com frutas - 750 ml', price: 32.25, badge: '750 ml', green: true, desc: 'A combinação perfeita de frescor e sabor! Nosso creme de açaí super cremoso e geladinho, acompanhado de frutas frescas.' },
+          { name: 'Açaí como Ovomaltine - 300 ml', price: 18.50, badge: '300 ml', desc: 'Creme de açaí super cremoso e geladinho, combinado com a crocância do Ovomaltine, granulado e cobertura.' },
+          { name: 'Açaí como Ovomaltine - 500 ml', price: 23.50, badge: '500 ml', desc: 'Creme de açaí super cremoso e geladinho, combinado com a crocância do Ovomaltine, granulado e cobertura.' },
+          { name: 'Açaí como Ovomaltine - 750 ml', price: 30.50, badge: '750 ml', desc: 'Creme de açaí super cremoso e geladinho, combinado com a crocância do Ovomaltine, granulado e cobertura.' },
+          { name: 'Açaí com paçoca - 300 ml', price: 18.00, badge: '300 ml', desc: 'A combinação perfeita de tradição e energia! Nosso creme de açaí super cremoso e geladinho, com banana fresquinha, paçoca e acompanhamentos.' },
+          { name: 'Açaí com paçoca - 500 ml', price: 23.00, badge: '500 ml', desc: 'A combinação perfeita de tradição e energia! Nosso creme de açaí super cremoso e geladinho, com banana fresquinha, paçoca e acompanhamentos.' },
+          { name: 'Açaí com paçoca - 750 ml', price: 30.00, badge: '750 ml', desc: 'A combinação perfeita de tradição e energia! Nosso creme de açaí super cremoso e geladinho, com banana fresquinha, paçoca e acompanhamentos.' },
+          { name: 'Açaí Crocante - 300 ml', price: 18.25, badge: '300 ml', desc: 'Açaí super cremoso e geladinho, acompanhado de granola crocante, castanha picadinha e paçoca esfarelada.' },
+          { name: 'Açaí Crocante - 500 ml', price: 23.25, badge: '500 ml', desc: 'Açaí super cremoso e geladinho, acompanhado de granola crocante, castanha picadinha e paçoca esfarelada.' },
+          { name: 'Açaí Crocante - 750 ml', price: 30.25, badge: '750 ml', desc: 'Açaí super cremoso e geladinho, acompanhado de granola crocante, castanha picadinha e paçoca esfarelada.' },
+          { name: 'Açaí Energia - 350 ml', price: 18.25, badge: '350 ml', green: true, desc: 'O clássico perfeito para recarregar as energias! Nosso creme de açaí super cremoso, combinado com banana e granola.' },
+          { name: 'Açaí Energia - 500 ml', price: 23.25, badge: '500 ml', green: true, desc: 'O clássico perfeito para recarregar as energias! Nosso creme de açaí super cremoso, combinado com banana e granola.' },
+          { name: 'Açaí Energia - 700 ml', price: 30.25, badge: '700 ml', green: true, desc: 'O clássico perfeito para recarregar as energias! Nosso creme de açaí super cremoso, combinado com banana e granola.' },
+          { name: 'Açaí Energia - 1 Litro', price: 36.75, badge: '1 Litro', green: true, desc: 'O clássico perfeito para recarregar as energias! Nosso creme de açaí super cremoso, combinado com banana e granola.' },
+          { name: 'Açaí Leve Completo - 300 ml', price: 21.00, badge: '300 ml', green: true, desc: 'Açaí super cremoso e geladinho, acompanhado de banana e morango fresquinhos, granola crocante, leite em pó e paçoca.' },
+          { name: 'Açaí Leve Completo - 500 ml', price: 26.00, badge: '500 ml', green: true, desc: 'Açaí super cremoso e geladinho, acompanhado de banana e morango fresquinhos, granola crocante, leite em pó e paçoca.' },
+          { name: 'Açaí Leve Completo - 750 ml', price: 33.00, badge: '750 ml', green: true, desc: 'Açaí super cremoso e geladinho, acompanhado de banana e morango fresquinhos, granola crocante, leite em pó e paçoca.' },
+          { name: 'Açaí Premium - 300 ml', price: 20.75, badge: '300 ml', desc: 'Creme de açaí super cremoso e geladinho, acompanhado de morango, banana e kiwi fresquinhos, finalizado com complementos.' },
+          { name: 'Açaí Premium - 500 ml', price: 25.75, badge: '500 ml', desc: 'Creme de açaí super cremoso e geladinho, acompanhado de morango, banana e kiwi fresquinhos, finalizado com complementos.' },
+          { name: 'Açaí Premium - 750 ml', price: 32.75, badge: '750 ml', desc: 'Creme de açaí super cremoso e geladinho, acompanhado de morango, banana e kiwi fresquinhos, finalizado com complementos.' },
+          { name: 'Açaí Tentação - 300 ml', price: 21.00, badge: '300 ml', desc: 'Creme de açaí super cremoso e geladinho, com morango fresquinho, crocância do Ovomaltine, leite condensado e confeitos.' },
+          { name: 'Açaí Tentação - 500 ml', price: 26.00, badge: '500 ml', desc: 'Creme de açaí super cremoso e geladinho, com morango fresquinho, crocância do Ovomaltine, leite condensado e confeitos.' },
+          { name: 'Açaí Tentação - 750 ml', price: 33.00, badge: '750 ml', desc: 'Creme de açaí super cremoso e geladinho, com morango fresquinho, crocância do Ovomaltine, leite condensado e confeitos.' },
+          { name: 'Açaí Tropical - 300 ml', price: 18.50, badge: '300 ml', green: true, desc: 'Para quem ama uma combinação docinha e refrescante! Nosso creme de açaí super cremoso com banana, morango e cobertura.' },
+          { name: 'Açaí Tropical - 500 ml', price: 23.50, badge: '500 ml', green: true, desc: 'Para quem ama uma combinação docinha e refrescante! Nosso creme de açaí super cremoso com banana, morango e cobertura.' },
+          { name: 'Açaí Tropical - 750 ml', price: 30.50, badge: '750 ml', green: true, desc: 'Para quem ama uma combinação docinha e refrescante! Nosso creme de açaí super cremoso com banana, morango e cobertura.' },
+          { name: 'Creme de Açaí - 350 ml', price: 14.50, badge: '350 ml', desc: 'Açaí cremoso servido na medida, uma combinação equilibrada, nutritiva e refrescante para qualquer hora do dia.' },
+          { name: 'Creme de Açaí - 500 ml', price: 19.50, badge: '500 ml', desc: 'Açaí cremoso servido na medida, uma combinação equilibrada, nutritiva e refrescante para qualquer hora do dia.' },
+          { name: 'Creme de Açaí - 750 ml', price: 26.50, badge: '750 ml', desc: 'Açaí cremoso servido na medida, uma combinação equilibrada, nutritiva e refrescante para qualquer hora do dia.' },
+          { name: 'Creme de Açaí - 1 Litro', price: 33.00, badge: '1 Litro', desc: 'Açaí cremoso servido na medida, uma combinação equilibrada, nutritiva e refrescante para qualquer hora do dia.' }
+        ]
+      },
+      {
+        id: 'cafes-ovos',
+        label: 'Cafés & Ovos',
+        emoji: '☕',
+        items: [
+          { name: 'Café Americano', price: 8.00, badge: 'Café', desc: 'Espresso combinado com água quente, resultando em um café mais suave e com maior volume.' },
+          { name: 'Café Coado', price: 12.00, badge: 'Tradicional', desc: 'Café tradicional, preparado com água quente e pó de café passado no filtro, preservando seu aroma e sabor.' },
+          { name: 'Café com Leite', price: 10.00, badge: 'Cremoso', desc: 'Combinação clássica de café coado com leite quente, resultando em uma bebida cremosa, suave e saborosa.' },
+          { name: 'Cappuccino', price: 14.00, badge: 'Especial', desc: 'Combinação de espresso, leite vaporizado e espuma cremosa, proporcionando uma bebida equilibrada e deliciosa.' },
+          { name: 'Espresso Simples', price: 7.00, badge: 'Espresso', desc: 'Café encorpado e aromático, preparado com grãos moídos na hora e extraído sob pressão. Ideal para quem aprecia intensidade.' },
+          { name: 'Espresso Duplo', price: 12.00, badge: 'Duplo', desc: 'Duas doses de espresso, com sabor marcante, aroma intenso e maior quantidade de café.' },
+          { name: 'Ovos Mexidos', price: 10.00, badge: 'Na Hora', green: true, desc: 'Ovos preparados na hora, bem temperados e mexidos até ficarem macios e cremosos. Uma opção deliciosa para qualquer hora.' }
+        ]
+      },
+      {
+        id: 'paes-combos',
+        label: 'Pães de Queijo & Combos',
+        emoji: '🧀',
+        items: [
+          { name: 'Pão de Queijo Tradicional', price: 1.50, badge: 'Mineiro', desc: 'A verdadeira receita mineira no tamanho ideal para o seu lanche. Crocante por fora, macio por dentro e feito com queijo.' },
+          { name: 'Pão de Queijo 90g', price: 3.50, badge: '90g', desc: 'O verdadeiro sabor de Minas em tamanho grande! Generoso, com casquinha crocante por fora e miolo super macio.' },
+          { name: 'Pão de Queijo Recheado com Carne Seca', price: 3.00, badge: 'Recheado', desc: 'A combinação perfeita entre a autêntica massa mineira e um recheio suculento de carne seca desfiada e bem temperada.' },
+          { name: 'Pão de Queijo Recheado com Frango', price: 3.00, badge: 'Recheado', desc: 'A massa tradicional mineira que você já ama, agora com um recheio cremoso e bem temperado de frango desfiado.' },
+          { name: 'Pão de Queijo Recheado com Requeijão', price: 3.00, badge: 'Recheado', desc: 'A autêntica massa mineira, crocante por fora e macia por dentro, com um recheio super cremoso de requeijão.' },
+          { name: 'Biscoito 3 queijos 110g', price: 4.00, badge: '110g', desc: 'Irresistivelmente crocante por fora, leve por dentro e com um sabor marcante da nossa combinação especial de queijos.' },
+          { name: 'Combo Café da Tarde - 4 Pães de queijo tradicionais 30g', price: 5.00, badge: 'Combo', green: true, desc: 'Combo com 4 pães de queijo tradicionais de 30g, perfeito para acompanhar o seu café.' },
+          { name: 'Combo Mineirinho - 2 pães de queijo 90g', price: 5.80, badge: 'Combo', green: true, desc: 'O verdadeiro sabor de Minas em tamanho grande! Generoso, com casquinha crocante por fora e miolo super macio.' },
+          { name: 'Combo Três Queijos - 2 Biscoito 3 queijos 110g', price: 7.60, badge: 'Combo', green: true, desc: 'Combo com 2 unidades de biscoito 3 queijos de 110g.' },
+          { name: 'Combo Trio Recheado - 3 Pães de queijo recheados', price: 8.00, badge: 'Combo', green: true, desc: 'Combo com 3 pães de queijo recheados.' },
+          { name: 'Combo Família Recheada - 6 Pães de Queijo recheados', price: 16.00, badge: 'Família', green: true, desc: 'Combo especial com 6 pães de queijo recheados para compartilhar.' }
+        ]
+      },
+      {
+        id: 'salgados-lanches',
+        label: 'Salgados & Lanches',
+        emoji: '🥪',
+        items: [
+          { name: 'Coxinha de Frango', price: 9.00, badge: 'Salgado', desc: 'Massa macia e douradinha, com recheio de frango desfiado e bem temperado. Crocante por fora e saborosa por dentro.' },
+          { name: 'Coxinha de Frango com Catupiry', price: 10.00, badge: 'Salgado', desc: 'Massa crocante e douradinha, recheada com frango desfiado bem temperado e Catupiry cremoso.' },
+          { name: 'Empada de Frango', price: 9.00, badge: 'Assada', desc: 'Massa leve e macia, recheada com frango desfiado bem temperado, preparada para oferecer sabor e praticidade.' },
+          { name: 'Empada de Frango com Catupiry', price: 10.00, badge: 'Assada', desc: 'Massa leve e macia, recheada com frango desfiado bem temperado e cremoso Catupiry.' },
+          { name: 'Esfirra de Carne', price: 12.00, badge: 'Assada', desc: 'Massa macia e fofinha, recheada com carne moída bem temperada, trazendo sabor em cada mordida.' },
+          { name: 'Esfirra de Frango', price: 12.00, badge: 'Assada', desc: 'Massa macia e fofinha, recheada com frango desfiado e bem temperado, perfeita para qualquer hora do dia.' },
+          { name: 'Quibe', price: 9.00, badge: 'Salgado', desc: 'Preparado com trigo e carne bovina bem temperada, com casquinha crocante e interior macio.' },
+          { name: 'Hamburgão Assado', price: 14.00, badge: 'Assado', desc: 'Massa macia e douradinha, recheada com hambúrguer suculento e queijo derretido. Opção prática e saborosa.' },
+          { name: 'Misto Quente Tradicional', price: 14.90, badge: 'Na Chapa', desc: 'Pão de forma tostado na chapa, recheado com presunto e queijo muçarela derretido, preparado na manteiga.' },
+          { name: 'Pão com Ovo', price: 10.90, badge: 'Na Hora', desc: 'Pão fresquinho recheado com ovo preparado na hora, levemente dourado e saboroso. Combinação simples e clássica.' },
+          { name: 'Pão com Ovo, Presunto e Muçarela', price: 14.90, badge: 'Na Hora', desc: 'Pão quentinho recheado com ovo preparado na hora, presunto e muçarela derretida. Combinação irresistível.' },
+          { name: 'Ciabatta Especial Carne Seca', price: 16.00, badge: 'Ciabatta', desc: 'Preparado com pão ciabatta, recheado com carne seca, requeijão cremoso, creme de leite, queijo cheddar e molho.' },
+          { name: 'Ciabatta Especial Frango Com Bacon', price: 16.00, badge: 'Ciabatta', desc: 'Preparado com pão ciabatta, recheado com filé de frango, creme de leite, maionese e bacon.' },
+          { name: 'Ciabatta Especial Peito De Peru', price: 16.00, badge: 'Ciabatta', green: true, desc: 'Preparado com pão ciabatta, recheado com peito de peru, maionese, creme de leite, tomate e alface americana.' },
+          { name: 'Sanduíche Natural Atum', price: 14.00, badge: 'Natural', green: true, desc: 'Preparado com pão integral e recheio cremoso de atum, maionese, milho verde e cenoura.' },
+          { name: 'Sanduíche Natural Filé De Frango', price: 14.00, badge: 'Natural', green: true, desc: 'Preparado com pão integral, patê cremoso de filé de frango, maionese, creme de leite, milho verde e cenoura.' },
+          { name: 'Sanduíche Natural Peito De Peru', price: 14.00, badge: 'Natural', green: true, desc: 'Preparado com pão integral, recheio de peito de peru com queijo prato, patê de requeijão cremoso e cenoura.' },
+          { name: 'Sanduíche Natural Peito De Peru Tomate Seco', price: 14.00, badge: 'Natural', green: true, desc: 'Preparado com pão multigrãos, recheio de peito de peru com queijo emmental, tomate seco e patê cremoso.' },
+          { name: 'Sanduíche Natural Salpicão De Frango', price: 14.00, badge: 'Natural', green: true, desc: 'Preparado com pão integral, patê cremoso de filé de frango, maionese, milho verde, passas e cenoura.' }
+        ]
+      },
+      {
+        id: 'porcoes-chapa',
+        label: 'Porções & Chapa',
+        emoji: '🍟',
+        items: [
+          { name: 'Anéis de Cebola (Onion Rings)', price: 15.99, badge: 'Porção', desc: 'Anéis de cebola selecionados, empanados em uma casquinha ultra crocante e fritos na hora. Sequinhos por fora.' },
+          { name: 'Batata Frita Tradicional 150 g', price: 14.00, badge: '150g', desc: 'Crocantes por fora, macias por dentro e douradas na medida certa! Nossa batata frita é feita na hora.' },
+          { name: 'Batata Frita Tradicional 400 g', price: 30.00, badge: '400g', desc: 'Crocantes por fora, macias por dentro e douradas na medida certa! Nossa batata frita é feita na hora.' },
+          { name: 'Batata Frita Cheddar e Bacon 150 g', price: 16.00, badge: '150g', desc: 'A combinação perfeita existe! Porção de batatas fritas crocantes cobertas com cheddar cremoso e bacon.' },
+          { name: 'Batata Frita Cheddar e Bacon 400 g', price: 34.00, badge: '400g', desc: 'A combinação perfeita existe! Porção generosa de batatas fritas crocantes cobertas com cheddar cremoso e bacon.' },
+          { name: 'Frango a Passarinho 400 g', price: 58.90, badge: '400g', desc: 'Pedacinhos de frango no tamanho ideal, marinados em tempero caseiro especial e fritos até ficarem dourados e crocantes.' },
+          { name: 'Frango a Passarinho com Batata Frita', price: 84.90, badge: 'Porção', desc: '400g de frango a passarinho bem temperado e crocante, acompanhado de 400g de batata frita.' },
+          { name: 'Frango a Passarinho com Mandioca Frita', price: 81.90, badge: 'Porção', desc: '400g de frango a passarinho bem temperado e crocante, acompanhado de 400g de mandioca frita.' },
+          { name: 'Contra-Filé 400 g', price: 78.90, badge: '400g', desc: 'Corte nobre de contrafilé, grelhado na chapa no ponto certo, super macio e suculento.' },
+          { name: 'Contra-filé com Fritas', price: 99.90, badge: 'Porção', desc: 'Combinação de 400g de contrafilé preparado na chapa com porção de fritas para garantir suculência e sabor.' },
+          { name: 'Contra-Filé com Mandioca Frita', price: 96.90, badge: 'Porção', desc: '400g de contrafilé suculento preparado na chapa, acompanhado de 400g de mandioca frita douradinha e crocante.' }
+        ]
+      },
+      {
+        id: 'coberturas-adicionais',
+        label: 'Coberturas & Adicionais',
+        emoji: '🍓',
+        items: [
+          { name: 'Banana', price: 2.00, badge: 'Adicional', green: true, desc: 'Porção adicional de banana fatiada fresquinha.' },
+          { name: 'Morango', price: 3.50, badge: 'Adicional', green: true, desc: 'Porção adicional de morangos frescos.' },
+          { name: 'Castanha', price: 3.00, badge: 'Adicional', desc: 'Castanha picada crocante para complementar seu açaí ou sobremesa.' },
+          { name: 'Granola', price: 2.50, badge: 'Adicional', green: true, desc: 'Granola crocante para dar textura e energia ao seu açaí.' },
+          { name: 'Granulado de chocolate', price: 2.00, badge: 'Adicional', desc: 'Granulado de chocolate para finalizar seu pedido.' },
+          { name: 'Confete de chocolate', price: 3.00, badge: 'Adicional', desc: 'Confeitos coloridos de chocolate.' },
+          { name: 'Ovomaltine', price: 3.50, badge: 'Adicional', desc: 'Adicional de Ovomaltine crocante.' },
+          { name: 'Paçoca', price: 2.00, badge: 'Adicional', desc: 'Porção de paçoca para deixar seu açaí ainda mais mineiro.' },
+          { name: 'Camadas de Leite em pó Suco/Vitamina', price: 2.50, badge: 'Camada', desc: 'Camada extra de leite em pó para suco ou vitamina.' },
+          { name: 'Camadas leite condensado Suco/Vitamina', price: 2.50, badge: 'Camada', desc: 'Camada extra de leite condensado para suco ou vitamina.' },
+          { name: 'Cobertura de Chocolate', price: 4.00, badge: 'Cobertura', desc: 'Cobertura cremosa de chocolate.' },
+          { name: 'Cobertura de Morango', price: 4.00, badge: 'Cobertura', desc: 'Cobertura doce e frutada de morango.' },
+          { name: 'Cobertura Leite condensado', price: 4.00, badge: 'Cobertura', desc: 'Cobertura cremosa de leite condensado.' }
+        ]
+      },
+      {
+        id: 'doces-guloseimas',
+        label: 'Doces & Guloseimas',
+        emoji: '🍫',
+        items: [
+          { name: 'Bananinha Caipira Tradicional', price: 5.00, badge: 'Doce', desc: 'Doce de banana com açúcar, sabor caseiro e textura macia. Delícia clássica para quem ama doces tradicionais.' },
+          { name: 'Bananinha Caipira Sem adição de açucares.', price: 6.00, badge: 'Zero Açúcar', green: true, desc: 'Delicie-se com o verdadeiro sabor da bananinha caipira produzida com bananas selecionadas, sem adição de açúcares.' },
+          { name: 'Doce Pé de Moça', price: 3.99, badge: 'Doce', desc: 'O puro sabor do amendoim, suave com uma leve crocância que só o Pé de Moça Doces Ricco tem.' },
+          { name: 'Paçoquita', price: 1.50, badge: 'Doce', desc: 'A tradicional paçoca de amendoim, com textura macia e sabor irresistível. Individualmente embalada.' },
+          { name: 'Paçoquita Diet', price: 2.50, badge: 'Diet', green: true, desc: 'Paçoca tradicional ideal para quem deseja saborear o amendoim sem preocupações com açúcar.' },
+          { name: 'Paçoquita Zero Adição de Açucares', price: 2.50, badge: 'Zero Açúcar', green: true, desc: 'Paçoca tradicional sem adição de açúcares, com sabor marcante de amendoim.' },
+          { name: 'Chocolate Snickers', price: 8.00, badge: 'Chocolate', desc: 'Combinação irresistível de chocolate ao leite, recheio de caramelo, amendoim crocante e nougat.' },
+          { name: 'Chiclete Trident Sortido', price: 6.00, badge: 'Guloseima', desc: 'Chiclete sem açúcar, com sabor marcante e refrescância para deixar o seu dia mais agradável.' },
+          { name: 'Halls Sortidos', price: 4.00, badge: 'Pastilha', desc: 'Pastilhas refrescantes com sabores variados para refrescar o hálito a qualquer momento.' }
+        ]
+      },
+      {
+        id: 'bebidas-chopp',
+        label: 'Bebidas, Sucos & Chopp',
+        emoji: '🥤',
+        items: [
+          { name: 'Suco de Açaí - 300 ml', price: 12.00, badge: '300 ml', green: true, desc: 'Refrescante, encorpado e cheio de energia! Nosso Suco de Açaí é preparado na hora.' },
+          { name: 'Suco de Açaí - 500 ml', price: 17.00, badge: '500 ml', green: true, desc: 'Refrescante, encorpado e cheio de energia! Nosso Suco de Açaí é preparado na hora.' },
+          { name: 'Suco de Açaí - 750 ml', price: 24.00, badge: '750 ml', green: true, desc: 'Refrescante, encorpado e cheio de energia! Nosso Suco de Açaí é preparado na hora.' },
+          { name: 'Vitamina de Açaí - 300 ml', price: 14.00, badge: '300 ml', green: true, desc: 'Vitamina de açaí super cremosa, batida com banana, leite em pó e granola crocante.' },
+          { name: 'Vitamina de Açaí - 500 ml', price: 18.00, badge: '500 ml', green: true, desc: 'Vitamina de açaí super cremosa, batida com banana, leite em pó e granola crocante.' },
+          { name: 'Vitamina de Açaí - 750 ml', price: 28.00, badge: '750 ml', green: true, desc: 'Vitamina de açaí super cremosa, batida com banana, leite em pó e granola crocante.' },
+          { name: 'Água Mineral Crystal Sem Gás 500 ml', price: 4.00, badge: '500 ml', desc: 'Água mineral Crystal sem gás, 500 ml, geladinha para matar a sede.' },
+          { name: 'Água Mineral Crystal com Gás 500ml', price: 5.00, badge: '500 ml', desc: 'Água mineral Crystal com gás, 500 ml, refrescante.' },
+          { name: 'Refrigerante Coca-Cola Original 200ml', price: 4.00, badge: '200 ml', desc: 'Refrigerante Coca-Cola Original em garrafa de 200ml, com o sabor clássico e equilibrado da marca.' },
+          { name: 'Refrigerante Coca-Cola Sem Açúcar 200ml', price: 4.00, badge: '200 ml', green: true, desc: 'Refrigerante Coca-Cola Sem Açúcar em garrafa de 200ml, geladinho.' },
+          { name: 'Refrigerante Coca-Cola Lata 350 ml', price: 6.00, badge: '350 ml', desc: 'Coca-Cola tradicional em lata de 350 ml, sabor original, ideal para acompanhar seu lanche.' },
+          { name: 'Sprite Original LT 350ml', price: 6.00, badge: '350 ml', green: true, desc: 'Refrigerante Sprite Original em lata de 350 ml, sabor limão, sem glúten.' },
+          { name: 'Schweppes Citrus Original 350ml', price: 6.00, badge: '350 ml', desc: 'Refrigerante Schweppes Citrus de 350 ml em lata, sabor cítrico, sem glúten.' },
+          { name: 'Schweppes Tônica 350ml', price: 6.00, badge: '350 ml', desc: 'Água tônica Schweppes de 350 ml, refrescante e com sabor clássico de quinino.' },
+          { name: 'Isotônico Powerade Sabor Mix de Frutas 500ml', price: 8.00, badge: '500 ml', desc: 'Powerade Mix de Frutas - bebida isotônica de 500 ml que ajuda a repor energia e hidratação.' },
+          { name: 'Isotônico Powerade Mountain Blast Zero 500 ml', price: 10.00, badge: '500 ml', green: true, desc: 'Bebida isotônica Powerade Mountain Blast Zero, 500 ml, sem açúcar.' },
+          { name: 'Chopp Läut Pilsen 300 ml', price: 8.00, badge: 'Chopp', desc: 'Estilo leve, dourado e refrescante da cervejaria Läut, produzido com maltes selecionados e lúpulos.' },
+          { name: 'Combo 4 Chopp Läut Pilsen 300 ml', price: 30.00, badge: 'Combo', desc: 'Combo com 4 unidades de Chopp Läut Pilsen de 300 ml.' }
+        ]
+      }
+    ];
+
+    const state = {
+      activeCategory: 'all',
+      searchQuery: ''
+    };
+
+    const tabsEl = document.getElementById('categoryTabs');
+    const menuContainerEl = document.getElementById('menuContainer');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchEl = document.getElementById('clearSearch');
+    const itemsCounterEl = document.getElementById('itemsCounter');
+
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '');
+    }
+
+    function renderCategoryTabs() {
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'cat-btn' + (state.activeCategory === 'all' ? ' active' : '');
+      allBtn.textContent = '✨ Todos';
+      allBtn.addEventListener('click', () => {
+        state.activeCategory = 'all';
+        renderTabsActive();
+        renderMenu();
+      });
+      tabsEl.appendChild(allBtn);
+
+      MENU_CATEGORIES.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-btn' + (state.activeCategory === cat.id ? ' active' : '');
+        btn.dataset.catId = cat.id;
+        btn.textContent = `${cat.emoji} ${cat.label}`;
+        btn.addEventListener('click', () => {
+          state.activeCategory = cat.id;
+          renderTabsActive();
+          renderMenu();
+          document.getElementById('cardapio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderTabsActive() {
+      const buttons = tabsEl.querySelectorAll('.cat-btn');
+      buttons.forEach((btn) => {
+        const id = btn.dataset.catId || 'all';
+        btn.classList.toggle('active', id === state.activeCategory);
+      });
+    }
+
+    function renderMenu() {
+      const q = normalizeText(state.searchQuery.trim());
+      menuContainerEl.innerHTML = '';
+
+      let totalVisible = 0;
+
+      MENU_CATEGORIES.forEach((cat) => {
+        if (state.activeCategory !== 'all' && state.activeCategory !== cat.id) {
+          return;
+        }
+
+        const filteredItems = cat.items.filter((item) => {
+          if (!q) return true;
+          const haystack = normalizeText(`${item.name} ${item.desc} ${item.badge} ${cat.label}`);
+          return haystack.includes(q);
+        });
+
+        if (filteredItems.length === 0) return;
+
+        totalVisible += filteredItems.length;
+
+        const block = document.createElement('div');
+        block.className = 'category-block';
+
+        const header = document.createElement('div');
+        header.className = 'category-header';
+        header.innerHTML = `
+          <h2 class="category-title">
+            <span class="accent-bar"></span>
+            <span>${cat.emoji} ${cat.label}</span>
+          </h2>
+          <span class="category-count">${filteredItems.length} ${filteredItems.length === 1 ? 'item' : 'itens'}</span>
+        `;
+
+        const grid = document.createElement('div');
+        grid.className = 'items-grid';
+
+        filteredItems.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'menu-card';
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <h3 class="item-name">${item.name}</h3>
+                <span class="item-badge ${item.green ? 'green' : ''}">${item.badge}</span>
+              </div>
+              <p class="item-desc">${item.desc}</p>
+            </div>
+            <div class="card-bottom">
+              <span class="item-price">${formatBRL(item.price)}</span>
+              <span class="counter-pill">Peça no balcão</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        block.appendChild(header);
+        block.appendChild(grid);
+        menuContainerEl.appendChild(block);
+      });
+
+      itemsCounterEl.textContent = `${totalVisible} ${totalVisible === 1 ? 'opção disponível' : 'opções disponíveis'}`;
+
+      if (totalVisible === 0) {
+        menuContainerEl.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum item encontrado</h3>
+            <p>Não encontramos nenhuma opção com "${state.searchQuery}". Tente buscar por outro termo ou limpar o filtro.</p>
+            <button type="button" class="btn-reset" id="resetFiltersBtn">Mostrar todo o cardápio</button>
+          </div>
+        `;
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          state.activeCategory = 'all';
+          state.searchQuery = '';
+          searchInputEl.value = '';
+          clearSearchEl.classList.remove('visible');
+          renderTabsActive();
+          renderMenu();
+        });
+      }
+    }
+
+    searchInputEl.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchEl.classList.toggle('visible', state.searchQuery.length > 0);
+      renderMenu();
+    });
+
+    clearSearchEl.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchEl.classList.remove('visible');
+      renderMenu();
+      searchInputEl.focus();
+    });
+
+    // Touch / click animation toggle for hero scenes on mobile/desktop
+    document.querySelectorAll('.scene-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('active-anim');
+      });
+    });
+
+    renderCategoryTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
